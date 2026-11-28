@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://cusfkumbgcjke"]
+
+[ext_resource type="Resource" uid="uid://dtto1vfm78a6v" path="res://resources/ingredients/eye.tres" id="1_0qy1j"]
+[ext_resource type="Script" uid="uid://du7ujanrqludr" path="res://scripts/potion_data.gd" id="1_u1fjd"]
+[ext_resource type="Resource" uid="uid://bo166pa7xc2o7" path="res://resources/ingredients/purple_liquid.tres" id="2_gouix"]
+
+[resource]
+script = ExtResource("1_u1fjd")
+ingredients = [ExtResource("1_0qy1j"), ExtResource("2_gouix")]
+cooking_time = 1
+metadata/_custom_type_script = "uid://du7ujanrqludr"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://o48r0tnwmph3"]
+
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_0xve2"]
+[ext_resource type="Script" uid="uid://du7ujanrqludr" path="res://scripts/potion_data.gd" id="2_6ix3o"]
+[ext_resource type="Resource" uid="uid://ckkwp04oqcmk2" path="res://resources/ingredients/flower.tres" id="2_i8ym6"]
+[ext_resource type="Resource" uid="uid://b2ted3u25ryik" path="res://resources/ingredients/leaf.tres" id="3_1qdmb"]
+
+[resource]
+script = ExtResource("2_6ix3o")
+ingredients = Array[ExtResource("1_0xve2")]([ExtResource("2_i8ym6"), ExtResource("2_i8ym6"), ExtResource("3_1qdmb")])
+metadata/_custom_type_script = "uid://du7ujanrqludr"

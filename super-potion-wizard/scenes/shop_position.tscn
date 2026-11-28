@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://woyxtsutpf"]
+
+[ext_resource type="Script" uid="uid://dq7yt6vhs1sfn" path="res://scripts/shop_position.gd" id="1_rfhea"]
+
+[node name="ShopPosition" type="Panel" unique_id=1932734705]
+custom_minimum_size = Vector2(256, 128)
+custom_maximum_size = Vector2(256, 128)
+script = ExtResource("1_rfhea")
+
+[node name="TextLabel" type="Label" parent="." unique_id=179917225]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -11.0
+offset_right = 115.0
+offset_bottom = 12.0
+grow_vertical = 2
+text = "Upgrade smth"
+
+[node name="BuyButton" type="Button" parent="." unique_id=1541555583]
+custom_minimum_size = Vector2(70, 128)
+custom_maximum_size = Vector2(70, 128)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Buy"
+
+[node name="PriceLabel" type="Label" parent="." unique_id=1728631347]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 99.0
+offset_right = 77.0
+offset_bottom = 122.0
+text = "Price: N$"
+
+[node name="BuyCountLabel" type="Label" parent="." unique_id=814662809]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 103.0
+offset_right = 181.0
+offset_bottom = 126.0
+theme_override_font_sizes/font_size = 13
+text = "Bought: 0/0"
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]

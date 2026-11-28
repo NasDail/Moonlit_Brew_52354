@@ -1,0 +1,581 @@
+[gd_scene format=3 uid="uid://bmusb54aabset"]
+
+[ext_resource type="PackedScene" uid="uid://bvxgw7w8hoocl" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://c6igxnxmfgcdh" path="res://scenes/rack.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://ituh5ha58mbp" path="res://scripts/inventory_ui.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://bomtmc6t32inc" path="res://assets/art/ui/left_hand.png" id="4_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://blh18xghktsf0" path="res://assets/art/test/cooking_background_test.png" id="4_p57ef"]
+[ext_resource type="Texture2D" uid="uid://bn1flfm4815vv" path="res://assets/art/test/back_button_test.png" id="5_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://d0j0msxt2nkcf" path="res://assets/art/ui/right_hand.png" id="5_vtaks"]
+[ext_resource type="Resource" uid="uid://ckkwp04oqcmk2" path="res://resources/ingredients/flower.tres" id="8_37s47"]
+[ext_resource type="Resource" uid="uid://crjb3jyahd7p4" path="res://resources/ingredients/branch.tres" id="9_bhx41"]
+[ext_resource type="Resource" uid="uid://dtto1vfm78a6v" path="res://resources/ingredients/eye.tres" id="10_qnb83"]
+[ext_resource type="Resource" uid="uid://bo166pa7xc2o7" path="res://resources/ingredients/purple_liquid.tres" id="11_sww3w"]
+[ext_resource type="Script" uid="uid://b7vnewdqbptxr" path="res://scripts/storage_button.gd" id="12_bhx41"]
+[ext_resource type="Resource" uid="uid://b2ted3u25ryik" path="res://resources/ingredients/leaf.tres" id="12_qnb83"]
+[ext_resource type="Resource" uid="uid://cnld22ubs1j2w" path="res://resources/ingredients/apple.tres" id="12_suyxu"]
+[ext_resource type="Texture2D" uid="uid://cown6hhg0vdar" path="res://assets/art/cooking/flask.png" id="14_e1j6l"]
+[ext_resource type="Script" uid="uid://df7cdoh4fw74r" path="res://scripts/flask.gd" id="14_pl11u"]
+[ext_resource type="PackedScene" uid="uid://ckl25xqjsxl1n" path="res://scenes/potion_station.tscn" id="15_ir15t"]
+[ext_resource type="Texture2D" uid="uid://q2arx32ek0a6" path="res://assets/art/cooking/water.png" id="15_pl11u"]
+[ext_resource type="PackedScene" uid="uid://xl1ma6rbxof8" path="res://scenes/client.tscn" id="16_ca42v"]
+[ext_resource type="PackedScene" uid="uid://c47nt84jc0mv7" path="res://scenes/recipe_book.tscn" id="17_ssvqc"]
+[ext_resource type="PackedScene" uid="uid://5g8m2l4jwuiv" path="res://scenes/client_reporter.tscn" id="19_264po"]
+[ext_resource type="PackedScene" uid="uid://dmsrouxkyjpnn" path="res://scenes/demon.tscn" id="20_1kice"]
+[ext_resource type="Script" uid="uid://dnpb7vbxfxi6m" path="res://scripts/stats_ui.gd" id="21_5newe"]
+[ext_resource type="Script" uid="uid://bdtjvrn1cfmom" path="res://scripts/recipes_ui.gd" id="21_qnb83"]
+[ext_resource type="Script" uid="uid://bo8ravwif32t8" path="res://scripts/catalog_ui.gd" id="22_bt5mj"]
+[ext_resource type="PackedScene" uid="uid://woyxtsutpf" path="res://scenes/shop_position.tscn" id="23_bt5mj"]
+[ext_resource type="Script" uid="uid://dnpigr6cuifeo" path="res://scripts/end_day_button.gd" id="25_sww3w"]
+[ext_resource type="PackedScene" uid="uid://b5ds53e2suhhd" path="res://scenes/pause_menu.tscn" id="27_qnb83"]
+[ext_resource type="Script" uid="uid://bqj8sexo8815v" path="res://scripts/recipe_book_button.gd" id="28_suyxu"]
+
+[sub_resource type="Environment" id="Environment_4kxuq"]
+background_mode = 3
+glow_enabled = true
+adjustment_enabled = true
+
+[node name="Game" type="Node2D" unique_id=490879657]
+y_sort_enabled = true
+
+[node name="Rack" parent="." unique_id=1516579220 node_paths=PackedStringArray("ui_to_show") instance=ExtResource("2_yqjtg")]
+position = Vector2(146, 65)
+ui_to_show = NodePath("../IngredientsStorage/IngredientsStorageUI")
+
+[node name="Inventory" type="Node" parent="." unique_id=1896553446]
+
+[node name="InventoryUI" type="Control" parent="Inventory" unique_id=493029735]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_lnu2h")
+
+[node name="GridContainer" type="GridContainer" parent="Inventory/InventoryUI" unique_id=876849541]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -128.0
+offset_right = 228.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 200
+columns = 2
+
+[node name="LeftHandButton" type="Button" parent="Inventory/InventoryUI/GridContainer" unique_id=371282425]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 3
+icon = ExtResource("4_0tnpc")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RightHandButton" type="Button" parent="Inventory/InventoryUI/GridContainer" unique_id=257803497]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 3
+icon = ExtResource("5_vtaks")
+icon_alignment = 1
+expand_icon = true
+
+[node name="IngredientsStorage" type="Node" parent="." unique_id=405872411]
+
+[node name="IngredientsStorageUI" type="Control" parent="IngredientsStorage" unique_id=688818664]
+visible = false
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 1081.0
+grow_horizontal = 2
+
+[node name="GridContainer" type="GridContainer" parent="IngredientsStorage/IngredientsStorageUI" unique_id=1070827879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 89.5
+offset_top = 298.0
+offset_right = -89.5
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 41
+columns = 8
+
+[node name="LeafButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI/GridContainer" unique_id=1639192504]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("12_bhx41")
+ingredient = ExtResource("12_qnb83")
+
+[node name="FlowerButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI/GridContainer" unique_id=1533568658]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("12_bhx41")
+ingredient = ExtResource("8_37s47")
+
+[node name="BranchButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI/GridContainer" unique_id=1960415313]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("12_bhx41")
+ingredient = ExtResource("9_bhx41")
+
+[node name="EyeButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI/GridContainer" unique_id=1953410066]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("12_bhx41")
+ingredient = ExtResource("10_qnb83")
+
+[node name="PurpleLiquidButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI/GridContainer" unique_id=826811282]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("12_bhx41")
+ingredient = ExtResource("11_sww3w")
+
+[node name="AppleButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI/GridContainer" unique_id=1147076887]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("12_bhx41")
+ingredient = ExtResource("12_suyxu")
+
+[node name="BackButton" type="Button" parent="IngredientsStorage/IngredientsStorageUI" unique_id=247313514]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 79.0
+offset_right = 158.0
+offset_bottom = 151.0
+icon = ExtResource("5_u5sy4")
+
+[node name="Cooking" type="Node" parent="." unique_id=1348311977]
+
+[node name="CookingUI" type="Control" parent="Cooking" unique_id=1668436291]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Cooking/CookingUI" unique_id=923102722]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -638.0
+offset_right = 638.0
+offset_bottom = 657.0
+grow_horizontal = 2
+texture = ExtResource("4_p57ef")
+
+[node name="ClearIngredientsButton" type="Button" parent="Cooking/CookingUI/Background" unique_id=1601898832]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 243.0
+offset_top = -47.0
+offset_right = 464.0
+offset_bottom = -9.0
+grow_vertical = 0
+text = "CLEAR INGREDIENTS"
+
+[node name="ClearPotionsButton" type="Button" parent="Cooking/CookingUI/Background" unique_id=1542426924]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -47.0
+offset_right = 229.0
+offset_bottom = -9.0
+grow_vertical = 0
+text = "CLEAR ALL POTIONS"
+
+[node name="ReadyButton" type="Button" parent="Cooking/CookingUI/Background" unique_id=923288010]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = 281.0
+offset_right = 119.00391
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "READY"
+
+[node name="CookingTimeSelector" type="SpinBox" parent="Cooking/CookingUI/Background" unique_id=1950167136]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -43.0
+offset_top = -88.0
+offset_right = 43.5
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="Cooking/CookingUI/Background" unique_id=1474202019]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -204.0
+offset_top = -121.0
+offset_right = 204.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+text = "Time (in magic time units)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Cooking/CookingUI/Background" unique_id=1653461042]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 88.0
+offset_bottom = 86.0
+icon = ExtResource("5_u5sy4")
+icon_alignment = 1
+
+[node name="Flask" type="Node2D" parent="Cooking/CookingUI/Background" unique_id=1128107656]
+unique_name_in_owner = true
+position = Vector2(638, 277)
+script = ExtResource("14_pl11u")
+
+[node name="Glass" type="Sprite2D" parent="Cooking/CookingUI/Background/Flask" unique_id=1245932229]
+scale = Vector2(7, 7)
+texture = ExtResource("14_e1j6l")
+
+[node name="Water" type="Sprite2D" parent="Cooking/CookingUI/Background/Flask" unique_id=645839565]
+scale = Vector2(7, 7)
+texture = ExtResource("15_pl11u")
+
+[node name="PotionStation" parent="." unique_id=487147219 node_paths=PackedStringArray("ui_to_show") instance=ExtResource("15_ir15t")]
+unique_name_in_owner = true
+position = Vector2(1300, 74)
+ui_to_show = NodePath("../Cooking/CookingUI")
+
+[node name="RecipeBook" parent="." unique_id=1029340293 node_paths=PackedStringArray("ui_to_show") instance=ExtResource("17_ssvqc")]
+position = Vector2(257, 1016)
+ui_to_show = NodePath("../Recipes/RecipesUI")
+
+[node name="Client" parent="." unique_id=703119943 node_paths=PackedStringArray("client_reporter") instance=ExtResource("16_ca42v")]
+position = Vector2(2381, 602)
+client_reporter = NodePath("../ClientReporter")
+
+[node name="Player" parent="." unique_id=1530570 instance=ExtResource("1_uwrxv")]
+unique_name_in_owner = true
+position = Vector2(330, 206)
+
+[node name="ClientReporter" parent="." unique_id=529702507 node_paths=PackedStringArray("client", "player", "ui_to_show") instance=ExtResource("19_264po")]
+position = Vector2(17, 544)
+client = NodePath("../Client")
+player = NodePath("../Player")
+ui_to_show = NodePath("../Report/ReportUI")
+
+[node name="Recipes" type="Node" parent="." unique_id=1247319460]
+
+[node name="RecipesUI" type="Control" parent="Recipes" unique_id=1900772129]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("21_qnb83")
+
+[node name="ColorRect" type="ColorRect" parent="Recipes/RecipesUI" unique_id=1828221535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5372549)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Recipes/RecipesUI" unique_id=1634043872]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecipeText" type="RichTextLabel" parent="Recipes/RecipesUI/ScrollContainer" unique_id=786189988]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Recipes/RecipesUI" unique_id=410049234]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = -511.0
+offset_right = 125.0
+offset_bottom = -439.0
+grow_vertical = 2
+icon = ExtResource("5_u5sy4")
+
+[node name="Report" type="Node" parent="." unique_id=128493986]
+
+[node name="ReportUI" type="Control" parent="Report" unique_id=472837569]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Report/ReportUI" unique_id=336630820]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 289.0
+offset_top = -25.0
+offset_right = 609.0
+offset_bottom = 25.0
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="ReportButton" type="Button" parent="Report/ReportUI/HBoxContainer" unique_id=1222878092]
+custom_minimum_size = Vector2(150, 50)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14500007, 0.87, 0, 1)
+text = "Report"
+
+[node name="DontReportButton" type="Button" parent="Report/ReportUI/HBoxContainer" unique_id=2017345905]
+custom_minimum_size = Vector2(150, 50)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0, 0, 1)
+text = "Don't report"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=631567784]
+environment = SubResource("Environment_4kxuq")
+
+[node name="Demon" parent="." unique_id=1345656283 node_paths=PackedStringArray("player") instance=ExtResource("20_1kice")]
+visible = false
+z_index = 100
+position = Vector2(960, 540)
+player = NodePath("../Player")
+
+[node name="Stats" type="Node" parent="." unique_id=1220700368]
+
+[node name="StatsUI" type="Control" parent="Stats" unique_id=201887077]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -274.0
+offset_bottom = 170.0
+grow_horizontal = 0
+script = ExtResource("21_5newe")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Stats/StatsUI" unique_id=1958603819]
+custom_maximum_size = Vector2(0, 120)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -94.0
+offset_top = 25.0
+offset_right = -368.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 7
+
+[node name="CoinsLabel" type="Label" parent="Stats/StatsUI/HBoxContainer" unique_id=2093573793]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 23
+text = "Coins:"
+
+[node name="ReputationLabel" type="Label" parent="Stats/StatsUI/HBoxContainer" unique_id=1030649192]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 23
+text = "Reputation:"
+
+[node name="DeadlineLabel" type="Label" parent="Stats/StatsUI/HBoxContainer" unique_id=461545875]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 23
+text = "Deadline:"
+
+[node name="ResultsButton" type="Button" parent="Stats/StatsUI" unique_id=1181851931]
+visible = false
+custom_minimum_size = Vector2(256, 64)
+custom_maximum_size = Vector2(256, 64)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -399.0
+offset_top = 190.0
+offset_right = -143.0
+offset_bottom = 254.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 34
+text = "End day"
+script = ExtResource("25_sww3w")
+
+[node name="Catalog" type="Node" parent="." unique_id=1304343902]
+
+[node name="CatalogUI" type="Control" parent="Catalog" unique_id=1442249759]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("22_bt5mj")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Catalog/CatalogUI" unique_id=243196119]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_right = 300.0
+offset_bottom = 600.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Catalog/CatalogUI/ScrollContainer" unique_id=586094653]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Speed" parent="Catalog/CatalogUI/ScrollContainer/VBoxContainer" unique_id=1932734705 node_paths=PackedStringArray("player") instance=ExtResource("23_bt5mj")]
+layout_mode = 2
+player = NodePath("../../../../../Player")
+upgrade_id = "speed_boost"
+
+[node name="Money" parent="Catalog/CatalogUI/ScrollContainer/VBoxContainer" unique_id=1791711600 node_paths=PackedStringArray("player") instance=ExtResource("23_bt5mj")]
+layout_mode = 2
+player = NodePath("../../../../../Player")
+upgrade_id = "coins_multiplier"
+
+[node name="Patience" parent="Catalog/CatalogUI/ScrollContainer/VBoxContainer" unique_id=767307664 node_paths=PackedStringArray("player") instance=ExtResource("23_bt5mj")]
+layout_mode = 2
+player = NodePath("../../../../../Player")
+upgrade_id = "patience_boost"
+
+[node name="RecipeBook" parent="Catalog/CatalogUI/ScrollContainer/VBoxContainer" unique_id=1085122953 node_paths=PackedStringArray("player") instance=ExtResource("23_bt5mj")]
+layout_mode = 2
+player = NodePath("../../../../../Player")
+upgrade_id = "recipe_book"
+
+[node name="MicsButtons" type="Node" parent="." unique_id=228982850]
+
+[node name="MiscButtonUI" type="Control" parent="MicsButtons" unique_id=1593607954]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MicsButtons/MiscButtonUI" unique_id=1113813215]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -244.0
+offset_top = -128.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="RecipeBookButton" type="Button" parent="MicsButtons/MiscButtonUI/HBoxContainer" unique_id=308922235]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "RECIPE
+BOOK"
+script = ExtResource("28_suyxu")
+
+[node name="ShopButton" type="Button" parent="MicsButtons/MiscButtonUI/HBoxContainer" unique_id=1427530522]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "SHOP"
+
+[node name="PauseMenu" parent="." unique_id=1082145133 instance=ExtResource("27_qnb83")]
+visible = false
+
+[connection signal="pressed" from="Inventory/InventoryUI/GridContainer/LeftHandButton" to="Player" method="_on_left_hand_button_pressed"]
+[connection signal="pressed" from="Inventory/InventoryUI/GridContainer/RightHandButton" to="Player" method="_on_right_hand_button_pressed"]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/GridContainer/LeafButton" to="Player" method="_on_storage_button_pressed" binds= [NodePath("../IngredientsStorage/IngredientsStorageUI/GridContainer/LeafButton")]]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/GridContainer/FlowerButton" to="Player" method="_on_storage_button_pressed" binds= [NodePath("../IngredientsStorage/IngredientsStorageUI/GridContainer/FlowerButton")]]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/GridContainer/BranchButton" to="Player" method="_on_storage_button_pressed" binds= [NodePath("../IngredientsStorage/IngredientsStorageUI/GridContainer/BranchButton")]]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/GridContainer/EyeButton" to="Player" method="_on_storage_button_pressed" binds= [NodePath("../IngredientsStorage/IngredientsStorageUI/GridContainer/EyeButton")]]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/GridContainer/PurpleLiquidButton" to="Player" method="_on_storage_button_pressed" binds= [NodePath("../IngredientsStorage/IngredientsStorageUI/GridContainer/PurpleLiquidButton")]]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/GridContainer/AppleButton" to="Player" method="_on_storage_button_pressed" binds= [NodePath("../IngredientsStorage/IngredientsStorageUI/GridContainer/AppleButton")]]
+[connection signal="pressed" from="IngredientsStorage/IngredientsStorageUI/BackButton" to="Rack" method="_on_back_button_pressed"]
+[connection signal="pressed" from="Cooking/CookingUI/Background/ClearIngredientsButton" to="PotionStation" method="_on_clear_ingredients_button_pressed"]
+[connection signal="pressed" from="Cooking/CookingUI/Background/ClearPotionsButton" to="PotionStation" method="_on_clear_potions_button_pressed"]
+[connection signal="pressed" from="Cooking/CookingUI/Background/ReadyButton" to="PotionStation" method="_on_ready_button_pressed"]
+[connection signal="pressed" from="Cooking/CookingUI/Background/BackButton" to="PotionStation" method="_on_back_button_pressed"]
+[connection signal="pressed" from="Recipes/RecipesUI/BackButton" to="RecipeBook" method="_on_back_button_pressed"]
+[connection signal="pressed" from="Report/ReportUI/HBoxContainer/ReportButton" to="Client" method="_on_report_button_pressed"]
+[connection signal="pressed" from="Report/ReportUI/HBoxContainer/ReportButton" to="Player" method="_on_report_button_pressed"]
+[connection signal="pressed" from="Report/ReportUI/HBoxContainer/ReportButton" to="ClientReporter" method="_on_report_button_pressed"]
+[connection signal="pressed" from="Report/ReportUI/HBoxContainer/DontReportButton" to="Client" method="_on_dont_report_button_pressed"]
+[connection signal="pressed" from="Report/ReportUI/HBoxContainer/DontReportButton" to="Player" method="_on_dont_report_button_pressed"]
+[connection signal="pressed" from="Report/ReportUI/HBoxContainer/DontReportButton" to="ClientReporter" method="_on_dont_report_button_pressed"]
+[connection signal="pressed" from="Stats/StatsUI/ResultsButton" to="Stats/StatsUI/ResultsButton" method="_on_pressed"]
+[connection signal="pressed" from="MicsButtons/MiscButtonUI/HBoxContainer/RecipeBookButton" to="RecipeBook" method="_on_recipe_book_button_pressed"]
+[connection signal="pressed" from="MicsButtons/MiscButtonUI/HBoxContainer/ShopButton" to="Catalog/CatalogUI" method="_on_shop_button_pressed"]

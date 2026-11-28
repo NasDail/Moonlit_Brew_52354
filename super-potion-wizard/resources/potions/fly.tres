@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://dqfx2dofquau3"]
+
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_b74hk"]
+[ext_resource type="Resource" uid="uid://b2ted3u25ryik" path="res://resources/ingredients/leaf.tres" id="2_jw60x"]
+[ext_resource type="Script" uid="uid://du7ujanrqludr" path="res://scripts/potion_data.gd" id="2_upnbj"]
+[ext_resource type="Resource" uid="uid://cnld22ubs1j2w" path="res://resources/ingredients/apple.tres" id="3_ipcol"]
+
+[resource]
+script = ExtResource("2_upnbj")
+ingredients = Array[ExtResource("1_b74hk")]([ExtResource("2_jw60x"), ExtResource("3_ipcol")])
+cooking_time = 2
+metadata/_custom_type_script = "uid://du7ujanrqludr"

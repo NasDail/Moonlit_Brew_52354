@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://5g8m2l4jwuiv"]
+
+[ext_resource type="Script" uid="uid://bcawy22lk4qhw" path="res://scripts/client_reporter.gd" id="1_b1ewx"]
+[ext_resource type="Texture2D" uid="uid://cggktvh01cd1g" path="res://icon.svg" id="1_uyutg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(28, 118)
+
+[node name="ClientReporter" type="Area2D" unique_id=529702507]
+script = ExtResource("1_b1ewx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1567853365]
+modulate = Color(1, 0, 0, 1)
+self_modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.265625, 1)
+texture = ExtResource("1_uyutg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1989205478]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

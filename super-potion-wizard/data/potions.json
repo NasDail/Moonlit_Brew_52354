@@ -1,0 +1,82 @@
+{
+  "potions": [
+	{
+		"name": "strength potion",
+		"cooking_time": 2,
+		"ingredients": ["branch", "branch"],
+		"hints": [
+			"Some say that this potion\nturns everything into trees. But I don't\nthink so. Give it to me!",
+			"I stepped onto a branching path.\nPlease, help me!",
+			"I'm being bullied at school.\nBrew me a potion so I can show them!",
+			"It tasted like an entire forest.\nGive me more!",
+			"\"The ingredients for this potion\nare part of an object whose name\nis a term for\na connected acyclic graph.\"That's what it says\nin the book. \nI want to give it a try."
+		]
+	},
+	{
+		"name": "invisibility potion",
+		"cooking_time": 1,
+		"ingredients": ["eye", "purple liquid"],
+		"hints": [
+			"Hi! Is it true that if I drink that potion over there, I won't be able to see either?",
+			"Psst... hey... make me invisible...",
+			"Hmm... what could I ste- Oh, hi!\nHas the effect worn off already?\nCould you make me another one, please?"
+		]
+	},
+	{
+		"name": "cold water",
+		"cooking_time": 0,
+		"ingredients": [],
+		"hints": [
+			"My granny says, \"fight fire with fire.\"\nI have a sore throat. What should I do?",
+		]
+	},
+	{
+		"name": "hot water",
+		"cooking_time": 20,
+		"ingredients": [],
+		"hints": [
+			"It is so cold... I need something warming..."
+		]
+	},
+	{
+		"name": "bloom potion",
+		"cooking_time": 0,
+		"ingredients": ["flower", "flower", "leaf"],
+		"hints": [
+			"I need something for my garden.\nThe flowers are unhappy."
+		]
+	},
+	{
+		"name": "fly potion",
+		"cooking_time": 2,
+		"ingredients": ["leaf", "apple"],
+		"hints": [
+			"I want to fly"
+		]
+	},
+	{
+		"name": "intelligence potion",
+		"cooking_time": 5,
+		"ingredients": ["eye", "eye"],
+		"hints": [
+			"I... Umm.. Ee...\nneeed... uhh...ther wer... ayes?..",
+		]
+	},
+	{
+		"name": "youthness potion",
+		"cooking_time": 10,
+		"ingredients": ["flower", "purple liquid", "purple liquid"],
+		"hints": [
+			"It feels like I'm getting\nolder and older with each passing year..."
+		]
+	},
+	{
+		"name": "apple juice",
+		"cooking_time": 0,
+		"ingredients": ["apple", "apple", "purple liquid"],
+		"hints": [
+			"Apples!!!"
+		]
+	}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "upgrades": [
+	{ 
+		"id": "speed_boost", 
+		"name": "Speed", 
+		"price": 250, 
+		"max_level": 3, 
+		"type": "ADD_SPEED", 
+		"value": 20 
+	},
+	{ 
+		"id": "patience_boost",
+		"name": "Patience",
+		"price": 350,
+		"max_level": 2,
+		"type": "ADD_TIME",
+		"value": 5
+	},
+	{
+		"id": "coins_multiplier",
+		"name": "$ Multiplier",
+		"price": 500,
+		"max_level": 2,
+		"type": "COINS_MULTIPLIER",
+		"value": 0.15
+	},
+	{
+		"id": "recipe_book",
+		"name": "Portable recipe book",
+		"price": 800,
+		"max_level": 1,
+		"type": "RECIPE_BOOK",
+		"value": 1
+	},
+]
+}

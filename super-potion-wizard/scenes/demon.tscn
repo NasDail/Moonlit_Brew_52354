@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dmsrouxkyjpnn"]
+
+[ext_resource type="Script" uid="uid://cdc6or6mqodn1" path="res://scripts/demon.gd" id="1_3t42y"]
+[ext_resource type="Texture2D" uid="uid://nr2u18dh8tr" path="res://assets/art/demon.PNG" id="1_ye80u"]
+
+[node name="Demon" type="Node2D" unique_id=1345656283]
+script = ExtResource("1_3t42y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=668324604]
+texture = ExtResource("1_ye80u")
+
+[node name="DebuffTimer" type="Timer" parent="." unique_id=1295052424]
+one_shot = true
+
+[node name="TimerBetweenDebuffs" type="Timer" parent="." unique_id=1987263524]
+wait_time = 20.0
+one_shot = true
+
+[connection signal="timeout" from="DebuffTimer" to="." method="_on_debuff_timer_timeout"]
+[connection signal="timeout" from="TimerBetweenDebuffs" to="." method="_on_timer_between_debuffs_timeout"]

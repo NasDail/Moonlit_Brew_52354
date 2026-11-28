@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bo166pa7xc2o7"]
+
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_6svu3"]
+[ext_resource type="Texture2D" uid="uid://cfl0prqbnnqai" path="res://assets/art/ingredients/flask.png" id="1_lttqp"]
+
+[resource]
+script = ExtResource("1_6svu3")
+name = "purple liquid"
+icon = ExtResource("1_lttqp")
+color = Color(0.42745098, 0.22352941, 0.5137255, 1)
+metadata/_custom_type_script = "uid://33ymohdoco7y"

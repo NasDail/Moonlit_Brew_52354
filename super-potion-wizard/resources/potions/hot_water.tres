@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://c13sddsvmptop"]
+
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_sxvph"]
+[ext_resource type="Script" uid="uid://du7ujanrqludr" path="res://scripts/potion_data.gd" id="2_48mdc"]
+
+[resource]
+script = ExtResource("2_48mdc")
+cooking_time = 15
+metadata/_custom_type_script = "uid://du7ujanrqludr"

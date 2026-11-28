@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c47nt84jc0mv7"]
+
+[ext_resource type="Texture2D" uid="uid://cggktvh01cd1g" path="res://icon.svg" id="1_4iit1"]
+[ext_resource type="Script" uid="uid://cpilmmkal7vnm" path="res://scripts/recipe_book.gd" id="1_jfus2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(114, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(284, 241)
+
+[node name="RecipeBook" type="StaticBody2D" unique_id=1029340293]
+y_sort_enabled = true
+script = ExtResource("1_jfus2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1636502394]
+modulate = Color(0.6928334, 1, 0.029999971, 1)
+texture = ExtResource("1_4iit1")
+offset = Vector2(0, -65.335)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1792473571]
+position = Vector2(0, -61)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=536289273]
+position = Vector2(0, -61)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1933638850]
+shape = SubResource("RectangleShape2D_mti6b")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dtto1vfm78a6v"]
+
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_ciolf"]
+[ext_resource type="Texture2D" uid="uid://n3sbqtq4sai" path="res://assets/art/ingredients/eye.png" id="1_klrct"]
+
+[resource]
+script = ExtResource("1_ciolf")
+name = "eye"
+icon = ExtResource("1_klrct")
+color = Color(0.23969999, 0.47, 0.297275, 1)
+metadata/_custom_type_script = "uid://33ymohdoco7y"

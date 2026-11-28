@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://b3hw4b8rmcoa8"]
+
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_3yaaq"]
+[ext_resource type="Script" uid="uid://du7ujanrqludr" path="res://scripts/potion_data.gd" id="2_1axdk"]
+[ext_resource type="Resource" uid="uid://crjb3jyahd7p4" path="res://resources/ingredients/branch.tres" id="2_xvvsr"]
+
+[resource]
+script = ExtResource("2_1axdk")
+ingredients = Array[ExtResource("1_3yaaq")]([ExtResource("2_xvvsr"), ExtResource("2_xvvsr")])
+cooking_time = 2
+metadata/_custom_type_script = "uid://du7ujanrqludr"

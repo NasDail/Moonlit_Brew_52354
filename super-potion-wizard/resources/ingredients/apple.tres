@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cnld22ubs1j2w"]
+
+[ext_resource type="Texture2D" uid="uid://byo2g72lqdufi" path="res://assets/art/ingredients/apple.png" id="1_p1uge"]
+[ext_resource type="Script" uid="uid://33ymohdoco7y" path="res://scripts/item_data.gd" id="1_qowo2"]
+
+[resource]
+script = ExtResource("1_qowo2")
+name = "apple"
+icon = ExtResource("1_p1uge")
+color = Color(0.8380499, 0.00018318564, 0.024482477, 1)
+metadata/_custom_type_script = "uid://33ymohdoco7y"
